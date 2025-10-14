@@ -1,0 +1,91 @@
+[gd_scene load_steps=15 format=3 uid="uid://ckhayx1c2krki"]
+
+[ext_resource type="Shader" uid="uid://bgrrni75aag4q" path="res://background.gdshader" id="1_tefeu"]
+[ext_resource type="Script" uid="uid://37bl8r8xeqia" path="res://scripts/card_manager.gd" id="2_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://dyik03gcaqlf5" path="res://scenes/card_slot.tscn" id="3_tipki"]
+[ext_resource type="Script" uid="uid://dohxd5tanndn5" path="res://scripts/player_hand.gd" id="4_85g3d"]
+[ext_resource type="Script" uid="uid://ln76hqhwfsv" path="res://scripts/deck.gd" id="5_choun"]
+[ext_resource type="Texture2D" uid="uid://dbseyq1f6n1q3" path="res://assets/back_black_design_03.png" id="6_ya4ey"]
+[ext_resource type="Script" uid="uid://b5scypx0jaw75" path="res://scripts/input_manager.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://cp61ga8yqacb0" path="res://scenes/enemy.gd" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://crww6tseeoe41" path="res://assets/dwarf_jack_of_diamond_blue_design_3.png" id="8_tipki"]
+[ext_resource type="Script" uid="uid://bbo4kms1y2jeg" path="res://scenes/game_state.gd" id="10_choun"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_tefeu")
+shader_parameter/speed = 0.50000002049012
+shader_parameter/scale = 0.2000000095
+shader_parameter/wave_frequency = 20.0
+shader_parameter/wave_depth = 0.1
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(209.5, 306.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(298, 434)
+
+[node name="Main" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_h2yge")
+offset_right = 1919.0
+offset_bottom = 1049.0
+texture = SubResource("CanvasTexture_0xm2m")
+
+[node name="CardManager" type="Node2D" parent="."]
+script = ExtResource("2_o6xl0")
+
+[node name="CardSlot" parent="." instance=ExtResource("3_tipki")]
+position = Vector2(626, 549)
+
+[node name="PlayerHand" type="Node2D" parent="."]
+script = ExtResource("4_85g3d")
+
+[node name="Deck" type="Node2D" parent="."]
+position = Vector2(200, 800)
+script = ExtResource("5_choun")
+
+[node name="DeckImage" type="Sprite2D" parent="Deck"]
+position = Vector2(72, 72)
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("6_ya4ey")
+
+[node name="Area2D" type="Area2D" parent="Deck"]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deck/Area2D"]
+position = Vector2(72.25, 72.75)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Deck"]
+offset_left = 53.0
+offset_top = -135.0
+offset_right = 93.0
+offset_bottom = -95.0
+scale = Vector2(2, 2)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "0"
+
+[node name="InputManager" type="Node2D" parent="."]
+script = ExtResource("7_o6xl0")
+
+[node name="Enemy" type="Node2D" parent="."]
+script = ExtResource("8_85g3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+position = Vector2(958, 223)
+texture = ExtResource("8_tipki")
+
+[node name="Area2D" type="Area2D" parent="Enemy"]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Area2D"]
+position = Vector2(958, 223)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="GameState" type="Node2D" parent="."]
+script = ExtResource("10_choun")
